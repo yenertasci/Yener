@@ -1,86 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#a9dfe3">
-<title>Sonsuz Bahçem</title>
+<meta name="theme-color" content="#102b26">
+<title>∞</title>
 <style>
+:root{--gold:#ffd76a;--pink:#ff5d9b;--deep:#09251f;--water:#155c68}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;color:#285746;background:#b9e5d8}
-.scene{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#a8dfe9 0%,#f8e7bd 39%,#a8ce8c 40%,#4c895d 100%)}
-.sun{position:absolute;right:12%;top:7%;width:92px;height:92px;border-radius:50%;background:#ffe6a0;box-shadow:0 0 55px 22px #fff0b477}
-.cloud{position:absolute;left:12%;top:17%;width:105px;height:28px;border-radius:40px;background:#ffffffc9;box-shadow:25px -14px 0 3px #ffffffc9,58px -5px 0 #ffffffc9;animation:cloud 35s linear infinite alternate}
-@keyframes cloud{to{transform:translateX(45vw)}}
-.hill{position:absolute;top:34%;width:75%;height:145px;border-radius:50% 50% 0 0;background:#8dbb79}
-.hill.left{left:-18%}.hill.right{right:-20%;top:32%;height:175px;background:#75aa70}
-.garden{position:relative;z-index:1;margin-top:38vh;min-height:62vh;padding:28px 16px 42px;text-align:center;background:linear-gradient(#79ae6d,#477e58)}
-.content{position:relative;z-index:3;max-width:720px;margin:auto}
-h1{margin:0;color:#fff9e7;font-size:clamp(2.2rem,8vw,4rem);font-weight:normal;text-shadow:0 3px 10px #244f4380}
-.infinity{font-size:clamp(4.5rem,17vw,8rem);line-height:1;color:#ffe39a;text-shadow:0 0 18px #fff0b9,0 3px 8px #315c48;animation:glow 3s ease-in-out infinite alternate}
-@keyframes glow{to{text-shadow:0 0 35px #fff6bd,0 0 55px #ffe39a}}
-.subtitle{margin:0 auto 18px;color:#fffbea;font-size:1.05rem}
-.card{max-width:440px;margin:auto;padding:20px;border:1px solid #fff8;border-radius:24px;background:#fff9e9ed;box-shadow:0 12px 35px #244f4340}
-#message{font-size:1.15rem;line-height:1.5;margin:0 0 14px}
-button{border:0;border-radius:30px;padding:12px 20px;background:#e9b95e;color:#493b25;font:inherit;cursor:pointer}
-.pond-wrap{position:relative;z-index:2;width:min(88vw,430px);margin:25px auto 0}
-.pond{height:150px;position:relative;overflow:hidden;border:7px solid #c7a878;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#79d8d5,#248fa2 65%,#17677c);box-shadow:inset 0 0 22px #164e65,0 8px 15px #244f4355}
-.water-shine{position:absolute;left:-15%;top:22%;width:130%;height:2px;background:#d7ffff99;transform:rotate(-7deg);animation:shine 4s ease-in-out infinite alternate}
-@keyframes shine{to{transform:translateX(12%) rotate(7deg);opacity:.35}}
-.ripple{position:absolute;width:48px;height:15px;border:2px solid #d9ffff99;border-radius:50%;animation:ripple 3s ease-out infinite}
-.r1{left:25%;top:55%}.r2{left:68%;top:32%;animation-delay:1.5s}
-@keyframes ripple{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.2);opacity:0}}
-.fish{position:absolute;font-size:29px;filter:drop-shadow(0 2px 2px #124d5b88);animation:swim 9s ease-in-out infinite alternate}
-.fish.one{top:35%;left:10%}.fish.two{top:62%;left:62%;font-size:24px;animation-duration:12s;animation-delay:-3s;transform:scaleX(-1)}
-@keyframes swim{0%{translate:0 0;transform:scaleX(1)}48%{translate:220px 12px;transform:scaleX(1)}50%{transform:scaleX(-1)}100%{translate:0 -8px;transform:scaleX(-1)}}
-.water-lily{position:absolute;top:12%;left:43%;font-size:28px}
-.flowers{position:relative;z-index:2;display:flex;justify-content:space-around;max-width:650px;margin:22px auto 0;font-size:clamp(2rem,7vw,3.4rem)}
-.flowers span{animation:sway 3s ease-in-out infinite alternate}
-.flowers span:nth-child(even){animation-delay:-1.4s}
-@keyframes sway{to{transform:rotate(8deg)}}
-footer{position:relative;z-index:2;margin-top:18px;color:#f8ffe9;font-size:.95rem}
+html,body{margin:0;min-height:100%;font-family:Georgia,serif;background:#09251f;color:#fff}
+body{overflow-x:hidden}
+.garden{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:linear-gradient(180deg,#233d61 0%,#f5a66f 31%,#254c3d 54%,#09251f 100%)}
+.sun{position:absolute;top:14%;left:68%;width:clamp(90px,17vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff9c8 0 8%,#ffe49b 24%,#ffb45d 50%,transparent 72%);filter:blur(2px);opacity:.95;animation:sunpulse 5s ease-in-out infinite alternate;z-index:-1}
+.sun-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 68% 22%,#ffe7a022 0deg 2deg,transparent 2deg 12deg);mask-image:radial-gradient(circle at 68% 22%,#000 0 8%,transparent 33%);z-index:-1}
+.horizon{position:absolute;left:-10%;right:-10%;top:37%;height:30%;background:linear-gradient(180deg,#244b40,#102e28);clip-path:polygon(0 38%,12% 15%,24% 39%,40% 8%,54% 38%,69% 12%,83% 35%,100% 5%,100% 100%,0 100%);z-index:-1}
+.glow{position:absolute;top:25%;left:50%;transform:translate(-50%,-50%);width:min(76vw,720px);height:190px;display:grid;place-items:center;z-index:5;pointer-events:none}
+.infinity{font-family:Arial,sans-serif;font-size:clamp(115px,24vw,245px);font-weight:300;line-height:.8;color:#fff0a4;text-shadow:0 0 7px #fff,0 0 18px #ffdf63,0 0 38px #ffb51d,0 0 72px #ff9d00;animation:shine 3.8s ease-in-out infinite;transform:scaleX(1.12)}
+.ground{position:absolute;bottom:0;left:0;right:0;height:42%;background:linear-gradient(180deg,#173c2e,#071e19 75%);z-index:-1}
+.water{position:absolute;left:-4%;right:-4%;bottom:-5%;height:37%;border-radius:50% 50% 0 0/16% 16% 0 0;background:repeating-linear-gradient(176deg,transparent 0 16px,#b4f3e21c 17px 19px,transparent 20px 34px),radial-gradient(ellipse at 48% 0%,#4ca6a0,#155563 55%,#082e37 100%);box-shadow:0 -12px 40px #70e2cb33;overflow:hidden;z-index:1}
+.ripple{position:absolute;left:50%;top:18%;width:42%;height:16%;border:2px solid #d7fff35c;border-radius:50%;transform:translateX(-50%);animation:ripple 4s ease-out infinite}
+.ripple:nth-child(2){animation-delay:1.3s}.ripple:nth-child(3){animation-delay:2.6s}
+.fall{position:absolute;left:7%;bottom:23%;width:18%;height:30%;z-index:2;background:linear-gradient(90deg,#b8fff766,#e4fff7cc 35%,#6ac6d4aa 65%,#eaffff88);filter:blur(2px);border-radius:45% 45% 20% 20%;animation:flow 1.5s linear infinite;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.fall:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8px,#fff9 9px 11px,transparent 12px 20px);animation:flow 1s linear infinite}
+.rock{position:absolute;bottom:21%;left:1%;width:32%;height:8%;background:linear-gradient(145deg,#6d7464,#1a2d26);border-radius:50%;z-index:3;box-shadow:0 8px 10px #0008}
+.bridge{position:absolute;right:4%;bottom:27%;width:42%;height:15%;border-bottom:12px solid #6b3926;border-radius:0 0 50% 50%;z-index:4;filter:drop-shadow(0 6px 3px #0008)}
+.bridge:before{content:"";position:absolute;left:0;right:0;top:22%;height:8px;background:#b47745;border-radius:50%}
+.bridge:after{content:"";position:absolute;left:4%;right:4%;top:0;height:78%;border:7px solid #79472d;border-bottom:0;border-radius:80% 80% 0 0}
+.rail{position:absolute;right:5%;bottom:39%;width:40%;height:3px;background:#d49a5e;transform:rotate(-2deg);z-index:4;box-shadow:0 20px #8c5738,0 40px #8c5738}
+.fish{position:absolute;width:54px;height:22px;border-radius:60% 45% 45% 60%;background:linear-gradient(90deg,#f8f0d8 0 35%,#ef6b42 36% 57%,#fff2d8 58%);box-shadow:0 2px 5px #0018;z-index:5;animation:swim 13s ease-in-out infinite}
+.fish:before{content:"";position:absolute;right:-12px;top:5px;border-left:15px solid #f1e7d2;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.fish:after{content:"";position:absolute;right:9px;top:5px;width:4px;height:4px;background:#13231d;border-radius:50%}
+.fish.two{width:42px;height:17px;bottom:16%;left:58%;animation-delay:-5s;animation-duration:16s;transform:scale(.8)}
+.fish.one{bottom:12%;left:25%;animation-delay:-2s}
+.lily{position:absolute;bottom:14%;width:100px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#9acb57,#397b3c 70%,#1c4d32);z-index:4;transform:rotate(-8deg)}
+.lily:after{content:"";position:absolute;right:0;top:0;border-left:18px solid #174a31;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.lily.a{left:8%}.lily.b{left:38%;bottom:8%;transform:scale(.7) rotate(12deg)}
+.flower{position:absolute;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#ffdf65 0 12%,transparent 14%),conic-gradient(#ff4f91 0 12%,#ff9cba 12% 24%,#ff4f91 24% 36%,#ff9cba 36% 48%,#ff4f91 48% 60%,#ff9cba 60% 72%,#ff4f91 72% 84%,#ff9cba 84%);filter:drop-shadow(0 3px 4px #0008);z-index:6;animation:sway 4s ease-in-out infinite alternate}
+.flower.f1{left:3%;bottom:35%;transform:scale(1.35)}.flower.f2{left:21%;bottom:5%;transform:scale(.8);animation-delay:-1s}.flower.f3{right:4%;bottom:18%;background:radial-gradient(circle,#ffdc68 0 12%,transparent 14%),conic-gradient(#b45aff 0 12%,#edb5ff 12% 24%,#b45aff 24% 36%,#edb5ff 36% 48%,#b45aff 48% 60%,#edb5ff 60% 72%,#b45aff 72% 84%,#edb5ff 84%)}
+.flower.f4{right:22%;bottom:7%;transform:scale(.65);background:radial-gradient(circle,#ffdf65 0 12%,transparent 14%),conic-gradient(#ffb72d 0 12%,#ffe08a 12% 24%,#ffb72d 24% 36%,#ffe08a 36% 48%,#ffb72d 48% 60%,#ffe08a 60% 72%,#ffb72d 72% 84%,#ffe08a 84%)}
+.tree{position:absolute;top:-5%;left:-5%;width:38%;height:42%;border-radius:0 0 70% 20%;background:radial-gradient(ellipse at 65% 15%,#ff83a8 0 5%,transparent 6%),radial-gradient(ellipse at 30% 24%,#e84d83 0 17%,transparent 18%),radial-gradient(ellipse at 70% 42%,#f66c9c 0 20%,transparent 21%),linear-gradient(125deg,#38251b 0 16%,transparent 17%);filter:drop-shadow(0 5px 8px #0007);z-index:2;opacity:.95}
+.firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff2a2;box-shadow:0 0 12px 4px #ffe27a;animation:float 6s ease-in-out infinite;z-index:7}
+.firefly:nth-of-type(1){left:35%;top:42%}.firefly:nth-of-type(2){left:79%;top:53%;animation-delay:-2s}.firefly:nth-of-type(3){left:57%;top:68%;animation-delay:-4s}
+@keyframes shine{0%,100%{filter:brightness(1);transform:scaleX(1.12) scale(1)}50%{filter:brightness(1.45);transform:scaleX(1.12) scale(1.04)}}
+@keyframes sunpulse{to{transform:scale(1.12);opacity:.75}}
+@keyframes ripple{0%{transform:translateX(-50%) scale(.5);opacity:.7}100%{transform:translateX(-50%) scale(2.4);opacity:0}}
+@keyframes flow{to{background-position:0 45px}}
+@keyframes swim{0%{transform:translateX(-15px) rotate(2deg)}50%{transform:translateX(45vw) translateY(-12px) rotate(-2deg)}100%{transform:translateX(95vw) translateY(5px) rotate(2deg)}}
+@keyframes sway{to{margin-bottom:7px;filter:brightness(1.2) drop-shadow(0 3px 7px #0008)}}
+@keyframes float{0%,100%{transform:translate(0,0);opacity:.4}50%{transform:translate(16px,-22px);opacity:1}}
+@media(max-width:600px){.glow{top:28%;height:140px}.bridge{width:48%;right:1%;bottom:27%}.fall{left:4%;width:23%}.flower.f1{bottom:34%}.tree{width:48%;height:36%}.water{height:34%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 </head>
 <body>
-<main class="scene">
- <div class="sun"></div><div class="cloud"></div><div class="hill left"></div><div class="hill right"></div>
- <section class="garden">
-  <div class="content">
-   <h1>Sonsuz Bahçem</h1>
-   <div class="infinity" aria-label="Sonsuzluk">∞</div>
-   <p class="subtitle">Huzur • Umut • Güzel başlangıçlar</p>
-   <div class="card">
-    <p id="message">Kendi yolunda, kendi hızında ilerle. Bugün güzel bir anın tadını çıkar.</p>
-    <button id="newMessage" type="button">Yeni bir güzel düşünce</button>
-   </div>
-  </div>
-  <div class="pond-wrap" aria-label="İçinde balıkların yüzdüğü küçük gölet">
-   <div class="pond">
-    <div class="water-shine"></div><div class="ripple r1"></div><div class="ripple r2"></div>
-    <span class="water-lily">🪷</span>
-    <span class="fish one">🐟</span><span class="fish two">🐠</span>
-   </div>
-  </div>
-  <div class="flowers" aria-hidden="true"><span>🌷</span><span>🌼</span><span>🌸</span><span>🌻</span><span>🌺</span></div>
-  <footer>Bu bahçe sana iyi gelen küçük bir mola olsun.</footer>
- </section>
+<main class="garden" aria-label="Işıklarla çevrili, hareketli bir bahçe">
+  <div class="sun"></div><div class="sun-rays"></div><div class="horizon"></div>
+  <div class="tree"></div>
+  <div class="glow"><div class="infinity">∞</div></div>
+  <div class="firefly"></div><div class="firefly"></div><div class="firefly"></div>
+  <div class="ground"></div>
+  <div class="rock"></div><div class="fall"></div>
+  <div class="bridge"></div><div class="rail"></div>
+  <div class="water"><div class="ripple"></div><div class="ripple"></div><div class="ripple"></div></div>
+  <div class="lily a"></div><div class="lily b"></div>
+  <div class="fish one"></div><div class="fish two"></div>
+  <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div>
 </main>
-<script>
-const messages=[
- "Kendi yolunda, kendi hızında ilerle. Bugün güzel bir anın tadını çıkar.",
- "Her gün yeni bir başlangıç için küçük bir fırsat taşır.",
- "Bir çiçeğe, gökyüzüne ya da suyun sesine dikkat et. Güzel anlar bazen çok yakındır.",
- "Kendine karşı nazik ol. Dinlenmek de önemlidir.",
- "Umut, yarına dair güzel ihtimalleri hatırlamaktır."
-];
-let previous=-1;
-document.getElementById("newMessage").addEventListener("click",()=>{
- let next=Math.floor(Math.random()*messages.length);
- if(messages.length>1&&next===previous) next=(next+1)%messages.length;
- previous=next;
- document.getElementById("message").textContent=messages[next];
-});
-</script>
 </body>
 </html>
