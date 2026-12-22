@@ -166,6 +166,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071c17;col
       <span>Görsel Seç</span>
       <input id="file-input" type="file" accept="image/*" hidden>
     </label>
+    <button id="btn-remove-photo" class="hud-btn" type="button">Görseli Kaldır</button>
     <button id="btn-motion" class="hud-btn" type="button" aria-pressed="true">Canlı Hareket: Açık</button>
     <label class="hud-range" title="Parçacık ve efekt yoğunluğu">
       <span>Yoğunluk</span>
@@ -187,6 +188,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071c17;col
   const toast = document.getElementById('toast');
   const hud = document.getElementById('hud');
   const fileInput = document.getElementById('file-input');
+  const btnRemovePhoto = document.getElementById('btn-remove-photo');
   const btnMotion = document.getElementById('btn-motion');
   const intensityRange = document.getElementById('intensity-range');
   const btnFullscreen = document.getElementById('btn-fullscreen');
@@ -407,6 +409,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071c17;col
   fileInput.addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (file) loadImageFile(file);
+  });
+
+  btnRemovePhoto.addEventListener('click', () => {
+    if (!customPhoto) {
+      showToast('Kaldırılacak görsel bulunmuyor');
+      return;
+    }
+    customPhoto = null;
+    fileInput.value = '';
+    showToast('Görsel kaldırıldı');
   });
 
   let dragCounter = 0;
