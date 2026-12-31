@@ -1,224 +1,42 @@
 
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>2027 | Yener Taşcı</title>
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  min-height:100vh;
-  overflow-x:hidden;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  background:
-  radial-gradient(ellipse at 50% 30%,#174c63 0%,transparent 50%),
-  linear-gradient(145deg,#020817,#09283a,#020817);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-canvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:0;
-}
-
-.container{
- position:relative;
- z-index:2;
- width:min(950px,94%);
- padding:45px 15px;
-}
-
-.top{
- color:#5eead4;
- letter-spacing:8px;
- font-size:13px;
- margin-bottom:25px;
+h1,.top,.message,.signature,
+.theme,button,.year{
+  position:relative;
+  transform-style:preserve-3d;
+  text-shadow:
+    1px 1px 0 #777,
+    2px 2px 0 #555,
+    3px 3px 0 #333,
+    5px 7px 12px #0009,
+    0 0 18px var(--a);
 }
 
 h1{
- font-size:clamp(45px,9vw,100px);
- font-weight:300;
- letter-spacing:5px;
- background:linear-gradient(90deg,#fff1a6,#d5a536,#fff,#40e0d0);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
- text-shadow:0 0 35px #d6a43755;
+  transform:translateZ(55px);
 }
 
-.year{
- font-size:clamp(95px,23vw,220px);
- line-height:1.1;
- font-weight:900;
- letter-spacing:-10px;
- background:linear-gradient(180deg,#fff8cf,#e6b43d,#9b6415);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
- filter:drop-shadow(0 10px 20px #000);
- animation:shine 4s infinite alternate;
-}
-
-@keyframes shine{
- from{filter:drop-shadow(0 0 10px #d9a441)}
- to{filter:drop-shadow(0 0 35px #42e8d0)}
-}
-
-.line{
- width:65%;
- height:1px;
- margin:25px auto;
- background:linear-gradient(90deg,transparent,#e9bd55,#5eead4,transparent);
+.top{
+  transform:translateZ(35px);
 }
 
 .message{
- font-size:clamp(17px,3vw,25px);
- line-height:1.8;
- color:#e5edf5;
-}
-
-.message strong{
- color:#f5ce69;
+  transform:translateZ(65px);
 }
 
 .signature{
- margin-top:55px;
- font-family:Georgia,serif;
- font-style:italic;
- font-size:clamp(30px,6vw,52px);
- color:#f5cd6a;
- text-shadow:0 0 20px #d7a43c77;
+  transform:translateZ(100px);
 }
 
-.footer{
- margin-top:35px;
- color:#8bb5bd;
- font-size:11px;
- letter-spacing:4px;
+.theme{
+  transform:translateZ(40px);
 }
 
-.clock{
- margin-top:25px;
- color:#5eead4;
- font-size:20px;
- letter-spacing:4px;
- font-variant-numeric:tabular-nums;
+button{
+  transform:translateZ(55px);
 }
 
-</style>
-</head>
-
-<body>
-
-<canvas id="fireworks"></canvas>
-
-<main class="container">
-
-<div class="top">YENİ BİR BAŞLANGIÇ • 01.01.2027</div>
-
-<h1>Mutlu Yıllar</h1>
-
-<div class="year">2027</div>
-
-<div class="line"></div>
-
-<div class="message">
-Yeni yılın;<br>
-<strong>sağlık, huzur, mutluluk ve başarı</strong><br>
-getirmesi dileğiyle...
-<br><br>
-Her yeni gün yeni bir umut,<br>
-her yeni başlangıç yeni bir fırsat olsun.
-</div>
-
-<div class="clock" id="clock">00:00:00</div>
-
-<div class="signature">Yener Taşcı</div>
-
-<div class="line"></div>
-
-<div class="footer">
-YENİ UMUTLAR • YENİ HEDEFLER • YENİ BAŞARILAR
-</div>
-
-</main>
-
-<script>
-function updateClock(){
- document.getElementById("clock").textContent =
- new Date().toLocaleTimeString("tr-TR");
+.year{
+  transform:translateZ(120px);
+  filter:drop-shadow(0 15px 15px #0009);
 }
-updateClock();
-setInterval(updateClock,1000);
-
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
-
-function resize(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
-}
-resize();
-window.addEventListener("resize",resize);
-
-let particles=[];
-
-function burst(){
- const x=Math.random()*canvas.width;
- const y=Math.random()*canvas.height*.65;
- const color=Math.random()>.5?"#f5cd6a":"#5eead4";
-
- for(let i=0;i<65;i++){
-  const angle=Math.PI*2*i/65;
-  const speed=Math.random()*4+1;
-
-  particles.push({
-   x,y,
-   vx:Math.cos(angle)*speed,
-   vy:Math.sin(angle)*speed,
-   life:100,
-   color
-  });
- }
-}
-
-function animate(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
-
- particles.forEach((p)=>{
-  p.x+=p.vx;
-  p.y+=p.vy;
-  p.vy+=0.025;
-  p.life--;
-
-  ctx.globalAlpha=p.life/100;
-  ctx.fillStyle=p.color;
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,2,0,Math.PI*2);
-  ctx.fill();
- });
-
- particles=particles.filter(p=>p.life>0);
- ctx.globalAlpha=1;
- requestAnimationFrame(animate);
-}
-
-setInterval(burst,1200);
-burst();
-animate();
-</script>
-
-</body>
-</html>
