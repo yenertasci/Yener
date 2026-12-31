@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutlu Yıllar 2027</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif}
+body{overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 42%,#174b65 0%,#09283e 42%,#061323 100%)}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,220,210,.14),transparent 40%,rgba(255,190,80,.12));pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}
+.panel{width:min(920px,100%);padding:clamp(28px,6vw,72px) 20px;border:1px solid rgba(174,244,239,.28);border-radius:28px;background:linear-gradient(145deg,rgba(12,54,72,.42),rgba(5,19,36,.38));box-shadow:0 25px 90px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.eyebrow{font-size:clamp(12px,2vw,17px);letter-spacing:.42em;color:#9cece5;font-weight:700}
+h1{margin:20px 0 0;font-size:clamp(86px,20vw,210px);line-height:.95;letter-spacing:-.075em;font-weight:900;background:linear-gradient(180deg,#fff8d9 4%,#f7d47b 38%,#e9a83f 65%,#fff0b5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 22px rgba(255,185,65,.2))}
+.rule{width:130px;height:2px;margin:28px auto;background:linear-gradient(90deg,transparent,#72e7df,#f7ce79,transparent)}
+h2{font-size:clamp(24px,4vw,42px);margin:0 0 14px;letter-spacing:.12em}
+p{font-size:clamp(14px,2vw,19px);line-height:1.7;color:#c9e4e8;margin:0}
+.tag{display:inline-block;margin-top:32px;padding:12px 22px;border:1px solid rgba(140,235,225,.45);border-radius:999px;color:#b8f6ed;letter-spacing:.18em;font-size:12px;font-weight:bold}
+.spark{color:#f8d887;font-size:20px;margin:0 12px}
+footer{margin-top:28px;font-size:11px;letter-spacing:.3em;color:rgba(220,240,242,.55)}
+@media(max-height:560px){.panel{padding:20px}.rule{margin:14px auto}h1{font-size:clamp(70px,16vw,130px)}.tag{margin-top:16px}footer{margin-top:14px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<section class="panel">
+<div class="eyebrow">YENİ BİR BAŞLANGIÇ</div>
+<h1>2027</h1>
+<div class="rule"></div>
+<h2><span class="spark">✦</span>MUTLU YILLAR<span class="spark">✦</span></h2>
+<p>Yeni yıl; sağlık, huzur, bereket ve başarı getirsin.<br>Hayallerine açılan yepyeni bir yıl olsun.</p>
+<div class="tag">HOŞ GELDİN 2027</div>
+<footer>UMUT • CESARET • BAŞARI</footer>
+</section>
+</main>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');let w,h,stars=[];
+function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';stars=Array.from({length:150},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,a:Math.random(),s:Math.random()*.018+.004}))}
+function draw(){x.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<0)s.s*=-1;x.globalAlpha=.25+.65*Math.abs(Math.sin(s.a*Math.PI));x.fillStyle='#d9fffb';x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);x.fill()}x.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+</script>
+</body></html>
