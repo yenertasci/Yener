@@ -1,42 +1,369 @@
 
 
-h1,.top,.message,.signature,
-.theme,button,.year{
-  position:relative;
-  transform-style:preserve-3d;
-  text-shadow:
-    1px 1px 0 #777,
-    2px 2px 0 #555,
-    3px 3px 0 #333,
-    5px 7px 12px #0009,
-    0 0 18px var(--a);
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>2027 3D Premium | Yener Taşcı</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
 
-h1{
-  transform:translateZ(55px);
+:root{
+ --a:#43e8d0;
+ --b:#1763a0;
+ --gold:#f5d47b;
+}
+
+body{
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:Arial,Helvetica,sans-serif;
+ color:white;
+ background:#071426;
+ transition:background 2s;
+}
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:-50%;
+ z-index:-2;
+ background:
+ radial-gradient(circle at 30% 30%,var(--a),transparent 30%),
+ radial-gradient(circle at 70% 70%,var(--b),transparent 35%),
+ linear-gradient(140deg,#020817,#101b40,#020817);
+ filter:blur(70px);
+ animation:bg 12s infinite alternate;
+}
+
+@keyframes bg{
+ to{transform:rotate(25deg) scale(1.3)}
+}
+
+#particles{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
+}
+
+.scene{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px 12px;
+ perspective:1200px;
+}
+
+.panel{
+ width:min(950px,100%);
+ padding:40px 18px;
+ text-align:center;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ background:#ffffff0c;
+ backdrop-filter:blur(16px);
+ box-shadow:0 30px 100px #0008;
+ transform-style:preserve-3d;
+ transition:transform .2s;
+}
+
+.threeD{
+ position:relative;
+ display:inline-block;
+ transform-style:preserve-3d;
+ color:var(--gold);
+ text-shadow:
+ 1px 1px 0 #b48a32,
+ 2px 2px 0 #9d7628,
+ 3px 3px 0 #795719,
+ 4px 4px 0 #62450f,
+ 5px 5px 0 #49330d,
+ 7px 8px 12px #000,
+ 0 0 20px var(--a);
 }
 
 .top{
-  transform:translateZ(35px);
+ font-size:clamp(12px,2vw,17px);
+ letter-spacing:5px;
+ margin-bottom:35px;
+ color:var(--a);
 }
 
-.message{
-  transform:translateZ(65px);
-}
-
-.signature{
-  transform:translateZ(100px);
-}
-
-.theme{
-  transform:translateZ(40px);
-}
-
-button{
-  transform:translateZ(55px);
+h1{
+ font-size:clamp(38px,8vw,85px);
+ font-weight:900;
+ margin-bottom:15px;
 }
 
 .year{
-  transform:translateZ(120px);
-  filter:drop-shadow(0 15px 15px #0009);
+ display:block;
+ font-size:clamp(100px,23vw,220px);
+ line-height:1.2;
+ font-weight:1000;
+ letter-spacing:-10px;
+ background:linear-gradient(
+  150deg,#fff,#f8d778,#b47b1b,#fff5c6
+ );
+ background-size:300% 300%;
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ -webkit-text-stroke:1px #f8d778;
+ filter:drop-shadow(0 15px 12px #000);
+ animation:shine 5s linear infinite,float 4s ease-in-out infinite;
 }
+
+@keyframes shine{
+ 0%{background-position:0% 50%}
+ 100%{background-position:300% 50%}
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px) translateZ(80px)}
+}
+
+.divider{
+ width:70%;
+ height:2px;
+ margin:25px auto;
+ background:linear-gradient(90deg,transparent,var(--a),#fff,var(--b),transparent);
+ box-shadow:0 0 15px var(--a);
+}
+
+.message{
+ font-size:clamp(17px,3vw,25px);
+ line-height:2;
+ color:#fff;
+}
+
+.message p{
+ margin:8px 0;
+}
+
+.message strong{
+ color:#f8d778;
+}
+
+.signature{
+ margin-top:38px;
+ font-family:Georgia,serif;
+ font-size:clamp(32px,7vw,58px);
+ font-style:italic;
+}
+
+.clock{
+ margin-top:25px;
+ font-size:clamp(20px,4vw,30px);
+ letter-spacing:5px;
+ color:var(--a);
+ font-weight:bold;
+}
+
+.theme-name{
+ margin-top:30px;
+ font-size:13px;
+ letter-spacing:5px;
+ color:#fff;
+}
+
+button{
+ margin-top:25px;
+ padding:15px 30px;
+ border:1px solid var(--a);
+ border-radius:40px;
+ background:linear-gradient(135deg,var(--b),#101b40);
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 8px 0 #030b1a,0 12px 25px #0008;
+ text-shadow:1px 2px 2px #000;
+ transition:.3s;
+}
+
+button:active{
+ transform:translateY(5px);
+ box-shadow:0 3px 0 #030b1a;
+}
+
+.footer{
+ margin-top:35px;
+ font-size:clamp(10px,2vw,14px);
+ letter-spacing:3px;
+ color:#fff;
+}
+
+@media(max-width:500px){
+ .panel{padding:35px 10px}
+ .top{letter-spacing:3px}
+ .year{letter-spacing:-6px}
+ .message{line-height:1.8}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="scene">
+<main class="panel" id="panel">
+
+ <div class="top threeD">
+  YENİ BİR BAŞLANGIÇ • 2027
+ </div>
+
+ <h1 class="threeD">MUTLU YILLAR</h1>
+
+ <div class="year">2027</div>
+
+ <div class="divider"></div>
+
+ <section class="message threeD">
+  <p>Yeni yılın;</p>
+  <p><strong>Sağlık, huzur, mutluluk ve başarı</strong></p>
+  <p>getirmesi dileğiyle...</p>
+  <p>Her yeni gün yeni bir umut,</p>
+  <p>her yeni başlangıç yeni bir fırsat olsun.</p>
+ </section>
+
+ <div class="divider"></div>
+
+ <div class="clock threeD" id="clock">
+  00:00:00
+ </div>
+
+ <div class="signature threeD">
+  Yener Taşcı
+ </div>
+
+ <div class="theme-name threeD" id="themeName">
+  TURKUAZ EVREN
+ </div>
+
+ <button id="changeTheme">
+  ✦ TEMAYI DEĞİŞTİR ✦
+ </button>
+
+ <div class="footer threeD">
+  YENİ UMUTLAR • YENİ HEDEFLER • YENİ BAŞARILAR
+ </div>
+
+</main>
+</div>
+
+<script>
+// CANLI SAAT
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=
+ now.toLocaleTimeString("tr-TR");
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// RENK TEMALARI
+const themes=[
+ {a:"#43e8d0",b:"#1763a0",name:"TURKUAZ EVREN"},
+ {a:"#c084fc",b:"#5222a0",name:"MOR GALAKSİ"},
+ {a:"#f5c451",b:"#a64b13",name:"ALTIN EVREN"},
+ {a:"#65aaff",b:"#142c91",name:"OKYANUS MAVİSİ"},
+ {a:"#ff779e",b:"#8b245a",name:"KOZMİK PEMBE"},
+ {a:"#9af06c",b:"#216c42",name:"ZÜMRÜT DÜNYA"}
+];
+
+let themeIndex=0;
+
+function changeTheme(){
+ themeIndex=(themeIndex+1)%themes.length;
+ const t=themes[themeIndex];
+
+ document.documentElement.style.setProperty("--a",t.a);
+ document.documentElement.style.setProperty("--b",t.b);
+
+ document.getElementById("themeName").textContent=t.name;
+}
+
+document.getElementById("changeTheme")
+ .addEventListener("click",changeTheme);
+
+setInterval(changeTheme,12000);
+
+// 3D PANEL HAREKETİ
+const panel=document.getElementById("panel");
+
+document.addEventListener("pointermove",e=>{
+ const x=(e.clientX/window.innerWidth-.5);
+ const y=(e.clientY/window.innerHeight-.5);
+
+ panel.style.transform=
+ `rotateY(${x*9}deg) rotateX(${-y*9}deg)`;
+});
+
+document.addEventListener("pointerleave",()=>{
+ panel.style.transform="rotateY(0deg) rotateX(0deg)";
+});
+
+// HAREKETLİ YILDIZLAR
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+let stars=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+
+ stars=Array.from({length:140},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  speed:Math.random()*1.2+.3,
+  size:Math.random()*2+0.5
+ }));
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ stars.forEach(s=>{
+  s.y-=s.speed;
+
+  if(s.y<0){
+   s.y=canvas.height;
+   s.x=Math.random()*canvas.width;
+  }
+
+  ctx.fillStyle="rgba(255,255,255,.8)";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
